@@ -68,13 +68,128 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
         #btnModoOscuro:hover { background-color: rgba(0, 0, 0, 0.5); }
+
+        /* ==========================================
+           ESTILOS PARA EL WIDGET DE INTEGRACIÓN
+           ========================================== */
+        #widgetIntegracion {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: none; /* Oculto por defecto, se mostrará por JavaScript */
+            flex-direction: column;
+            align-items: flex-end; /* Alinea los elementos a la derecha */
+            gap: 5px;
+        }
+
+        #btnIntegracion {
+            background-color: #33105d;
+            color: white;
+            border: none;
+            border-radius: 50px; /* Inicia como círculo */
+            width: 45px; /* Tamaño del círculo inicial */
+            height: 45px;
+            padding: 0;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Transición suave de tamaño */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; /* Mantiene el ícono fijo a la derecha al expandir */
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        /* Al pasar el ratón sobre el widget completo (botón o muñequito) */
+        #widgetIntegracion:hover #btnIntegracion { 
+            width: 325px; /* Se desenrrolla hacia la izquierda */
+            border-radius: 8px; /* Se vuelve rectangular */
+            background-color: #4a1a85; /* Cambia ligeramente el tono */
+        }
+
+        #btnIntegracion .icon-btn {
+            min-width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        #btnIntegracion .btn-text {
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+            padding-left: 15px; /* Espacio entre el texto y el borde izquierdo */
+        }
+
+        #widgetIntegracion:hover .btn-text {
+            opacity: 1;
+            transform: translateX(0);
+            transition-delay: 0.15s; /* El texto aparece poco después de empezar a abrirse */
+        }
+
+        /* Animación para el muñequito */
+        .mascot-anim {
+            animation: bounce-mascot 2s infinite ease-in-out;
+            transition: transform 0.2s;
+        }
+        .mascot-anim:hover {
+            transform: scale(1.1) !important;
+        }
+        @keyframes bounce-mascot {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
     </style>
 </head>
 <body class="bg-slate-50 min-h-screen p-4 md:p-8 font-sans text-slate-800">
 
+    <!-- Botón Izquierdo: Modo Oscuro -->
     <button id="btnModoOscuro" onclick="toggleTema()" title="Cambiar tema">
         <i id="iconoTema" class="fa-solid fa-moon"></i>
     </button>
+
+    <!-- Widget Derecho: Botón + Muñequito animado -->
+    <div id="widgetIntegracion">
+        <button id="btnIntegracion" onclick="ejecutarIntegracion()" title="Ver Dashboard">
+            <span class="btn-text">Conoce tu dashboard interactivo dale click aqui</span>
+            <i class="fa-solid fa-chart-pie icon-btn"></i> 
+        </button>
+        
+        <!-- Muñequito (SVG) -->
+        <div class="mascot-anim mr-1 cursor-pointer" onclick="ejecutarIntegracion()" title="¡Haz clic para ver!">
+            <svg width="75" height="75" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Regla amarilla apuntando hacia el botón -->
+                <g transform="translate(48, 5) rotate(15)">
+                    <rect x="0" y="0" width="12" height="40" fill="#fbbf24" stroke="#d97706" stroke-width="1.5" rx="2"/>
+                    <line x1="0" y1="8" x2="6" y2="8" stroke="#d97706" stroke-width="1.5"/>
+                    <line x1="0" y1="16" x2="4" y2="16" stroke="#d97706" stroke-width="1.5"/>
+                    <line x1="0" y1="24" x2="6" y2="24" stroke="#d97706" stroke-width="1.5"/>
+                    <line x1="0" y1="32" x2="4" y2="32" stroke="#d97706" stroke-width="1.5"/>
+                </g>
+                <!-- Cabeza del muñequito -->
+                <circle cx="35" cy="30" r="14" fill="#33105d"/>
+                <!-- Ojos -->
+                <circle cx="29" cy="27" r="3" fill="#fff"/>
+                <circle cx="41" cy="27" r="3" fill="#fff"/>
+                <!-- Sonrisa -->
+                <path d="M 30 34 Q 35 38 40 34" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <!-- Cuerpo -->
+                <path d="M 21 46 C 21 40, 49 40, 49 46 L 52 75 L 18 75 Z" fill="#33105d"/>
+                <!-- Brazo Izquierdo -->
+                <path d="M 23 50 C 8 55, 8 70, 15 70" stroke="#33105d" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <!-- Brazo Derecho (Sosteniendo regla) -->
+                <path d="M 47 48 C 55 48, 55 35, 53 30" stroke="#33105d" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <!-- Mano -->
+                <circle cx="52" cy="28" r="5" fill="#33105d"/>
+            </svg>
+        </div>
+    </div>
 
     <div id="loginScreen" class="max-w-md mx-auto bg-white rounded-xl shadow-lg relative mt-10 md:mt-20 overflow-hidden">
         <div style="background-color:#33105d" class="p-6 border-b border-slate-200 flex flex-col items-center justify-center text-center">
@@ -149,6 +264,7 @@
                     <select id="omv" name="omv" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white">
                         <option value="">Selecciona un OMV...</option>
                         <option value="Dalefon">Dalefon</option>
+						<option value="Dalefon">MTCel</option>
                         <option value="Bienestar">Bienestar</option>
                         <option value="Bait">Bait</option>
                     </select>
@@ -253,7 +369,7 @@
             },
             "Provisión de servicios": {
                 subtemas: ["Línea Suspendida", "Activación manual de línea", "Bloqueo robo o extravío", "Desbloqueo robo o extravío", "Cambio de lada", "Unbarring manual", "PIN y/o PUK", "Errores en buzón de voz", "Errores en desvío de llamadas", "Gestión de servicio de voz"],
-                acciones: ["Revisión de bolsas disponibles", "Se activa el buzón de voz", "Generé reporte de Remedy", "Realicé el reporte a coordinación para su gestión", "Se activó el desvío de llamadas", "Se desactiva buzón de voz", "Se genera reset en la clave de buzón de voz", "Se le brinda la información/proceso correspondiente", "Otro"]
+                acciones: ["Revisión de bolsas disponibles", "Se activa el buzón de voz", "Generé reporte de Remedy", "Realicé el reporte a coordinación para su gestión", "Se activó el desvio de llamadas", "Se desactiva buzón de voz", "Se genera reset en la clave de buzón de voz", "Se le brinda la información/proceso correspondiente", "Otro"]
             },
             "Recargas": {
                 subtemas: ["Información medios de recarga", "Recarga en App", "Recarga Portal Mi Dalefon", "Recarga STP", "Recarga Portal Cautivo", "Recarga en dalefon.mx", "Aclaraciones recarga App", "Aclaraciones recarga Portal Mi Dalefon", "Aclaraciones recarga STP", "Aclaraciones recarga Portal Cautivo", "Aclaraciones recarga dalefon.mx", "Aclaraciones recarga Establecimiento", "Aclaraciones recarga Chatbot", "Problemas con recarga", "Cargos duplicados"],
@@ -324,6 +440,7 @@
         const agenteHidden = document.getElementById('agente');
         const nombreAgenteHeader = document.getElementById('nombreAgenteHeader');
         const btnCambiarAgente = document.getElementById('btnCambiarAgente');
+        const widgetIntegracion = document.getElementById('widgetIntegracion'); // Actualizado a widget
 
         // Elementos del Formulario
         const selectOMV = document.getElementById('omv');
@@ -345,6 +462,7 @@
             } else {
                 loginScreen.classList.remove('hidden');
                 mainFormScreen.classList.add('hidden');
+                widgetIntegracion.style.display = 'none'; // Ocultar si no hay sesión
             }
         }
 
@@ -354,6 +472,7 @@
             nombreAgenteHeader.textContent = nombre.split(' ')[0];
             loginScreen.classList.add('hidden');
             mainFormScreen.classList.remove('hidden');
+            widgetIntegracion.style.display = 'flex'; // Mostrar el widget en el formulario
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -373,6 +492,7 @@
                 agenteLogin.value = '';
                 loginScreen.classList.remove('hidden');
                 mainFormScreen.classList.add('hidden');
+                widgetIntegracion.style.display = 'none'; // Ocultar al cerrar sesión
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
@@ -580,7 +700,7 @@
         }
 
         // ==========================================
-        // LÓGICA DE MODO OSCURO (AGREGADO)
+        // LÓGICA DE MODO OSCURO
         // ==========================================
         function toggleTema() {
             const body = document.body;
@@ -604,6 +724,14 @@
             document.body.classList.add('dark-theme');
             document.getElementById('iconoTema').classList.remove('fa-moon');
             document.getElementById('iconoTema').classList.add('fa-sun');
+        }
+
+        // ==========================================
+        // LÓGICA DE LA NUEVA INTEGRACIÓN
+        // ==========================================
+        function ejecutarIntegracion() {
+            // Abre el enlace del dashboard en una nueva pestaña
+            window.open('https://dalefonformulario.github.io/Paneldedesviacion1/', '_blank');
         }
 
         // ==========================================
