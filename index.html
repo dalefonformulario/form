@@ -105,7 +105,7 @@
         
         /* Al pasar el ratón sobre el widget completo (botón o muñequito) */
         #widgetIntegracion:hover #btnIntegracion { 
-            width: 325px; /* Se desenrrolla hacia la izquierda */
+            width: 325px; /* Se desenrolla hacia la izquierda */
             border-radius: 8px; /* Se vuelve rectangular */
             background-color: #4a1a85; /* Cambia ligeramente el tono */
         }
@@ -191,9 +191,12 @@
         </div>
     </div>
 
+    <!-- Pantalla de Inicio de Sesión -->
     <div id="loginScreen" class="max-w-md mx-auto bg-white rounded-xl shadow-lg relative mt-10 md:mt-20 overflow-hidden">
         <div style="background-color:#33105d" class="p-6 border-b border-slate-200 flex flex-col items-center justify-center text-center">
-            <img src="https://dalefon.mx/_astro/logo-letters-white.CSuzUwxq_CS3Kj.webp" alt="Dalefon Logo" class="h-10 md:h-12 mb-2">
+            <img src="https://dalefon.mx/_astro/logo-letters-white.CSuzUwxq_CS3Kj.webp" 
+                 onerror="this.onerror=null; this.src='https://placehold.co/180x48/33105d/ffffff?text=DALEFON';" 
+                 alt="Dalefon Logo" class="h-10 md:h-12 mb-2">
             <h1 class="text-white font-semibold text-lg md:text-xl">Registro de Asistencias</h1>
         </div>
         <div class="p-8 space-y-6">
@@ -206,7 +209,6 @@
                 <select id="agenteLogin" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white shadow-sm text-base">
                     <option value="">Selecciona un agente...</option>
                     <option value="Blanca Estela Ciriaco Saavedra">Blanca Estela Ciriaco Saavedra</option>
-                    <option value="Alfredo Jose Delgado Ortiz">Alfredo Jose Delgado Ortiz</option>
                     <option value="Heidi Nataly Cienfuegos Flores">Heidi Nataly Cienfuegos Flores</option>
                     <option value="Jair Flores Díaz">Jair Flores Díaz</option>
                     <option value="Jessica Adame Gutiérrez">Jessica Adame Gutiérrez</option>
@@ -223,17 +225,19 @@
         </div>
     </div>
 
-
+    <!-- Pantalla Principal del Formulario -->
     <div id="mainFormScreen" class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg relative hidden mt-4 md:mt-8">
         
         <div style="background-color:#33105d" class="sticky top-0 z-40 p-4 md:p-6 border-b border-slate-200 flex flex-col items-center justify-center text-center rounded-t-xl shadow-md">
             <div class="absolute top-4 right-4 md:top-6 md:right-6">
-                <button id="btnCambiarAgente" class="text-white/90 hover:text-white text-xs md:text-sm font-medium bg-black/20 hover:bg-black/40 px-3 py-1.5 rounded-full transition-colors flex items-center shadow-sm">
+                <button id="btnCambiarAgente" type="button" class="text-white/90 hover:text-white text-xs md:text-sm font-medium bg-black/20 hover:bg-black/40 px-3 py-1.5 rounded-full transition-colors flex items-center shadow-sm">
                     <i class="fa-solid fa-user-circle mr-1.5"></i> <span id="nombreAgenteHeader" class="hidden md:inline mr-1"></span> (Cambiar)
                 </button>
             </div>
             
-            <img src="https://dalefon.mx/_astro/logo-letters-white.CSuzUwxq_CS3Kj.webp" alt="Dalefon Logo" class="h-10 md:h-12 mb-2">
+            <img src="https://dalefon.mx/_astro/logo-letters-white.CSuzUwxq_CS3Kj.webp" 
+                 onerror="this.onerror=null; this.src='https://placehold.co/180x48/33105d/ffffff?text=DALEFON';" 
+                 alt="Dalefon Logo" class="h-10 md:h-12 mb-2">
             <h1 class="text-white font-semibold text-lg md:text-xl">Registro de Asistencias</h1>
             <p class="text-white/80 text-sm mt-1">Herramienta de administración - Soporte y ATN</p>
         </div>
@@ -264,8 +268,7 @@
                     <select id="omv" name="omv" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white">
                         <option value="">Selecciona un OMV...</option>
                         <option value="Dalefon">Dalefon</option>
-						<option value="MTCel">MTCel</option>
-                        <option value="Bienestar">Bienestar</option>
+                        <option value="Dalefon">MTCel</option>
                         <option value="Bait">Bait</option>
                     </select>
                 </div>
@@ -316,7 +319,16 @@
                     <option value="Escalado a segundo nivel">Escalado a segundo nivel</option>
                     <option value="Cliente molesto">Cliente molesto</option>
                     <option value="No fue posible brindar una resolución">No fue posible brindar una resolución debido a causas ajenas a Dalefon</option>
+                    <option value="Le generé Remedy">Le generé Remedy</option>
                 </select>
+            </div>
+
+            <!-- Cuadro 7: Folio de Remedy (aparece solo al elegir "Le generé Remedy") -->
+            <div id="container_remedy" class="hidden bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-2 transition-all">
+                <label for="remedy" class="block text-sm font-semibold text-slate-700">7. Folio de Remedy generado</label>
+                <p class="text-xs text-slate-500">Ingresa el número de ticket respetando el formato (REQ + 12 dígitos).</p>
+                <input type="text" id="remedy" name="remedy" maxlength="15" placeholder="REQ000001916663"
+                    class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all font-mono uppercase">
             </div>
 
             <div class="pt-4">
@@ -327,6 +339,28 @@
         </form>
     </div>
 
+    <!-- Modal de Confirmación para Cambio de Agente -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full p-6 text-center space-y-5 border border-slate-200">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 mx-auto flex items-center justify-center text-xl">
+                <i class="fa-solid fa-user-gear"></i>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-slate-800">¿Cambiar de agente?</h3>
+                <p class="text-sm text-slate-500 mt-1">Se cerrará tu sesión actual para elegir un nuevo nombre.</p>
+            </div>
+            <div class="flex gap-3 justify-center pt-2">
+                <button id="btnCancelarCambio" type="button" class="flex-1 py-2.5 px-4 rounded-lg border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 transition-colors">
+                    Cancelar
+                </button>
+                <button id="btnConfirmarCambio" type="button" class="flex-1 py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-sm transition-colors">
+                    Sí, cambiar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor Toast -->
     <div id="toast" class="toast">Mensaje aquí</div>
 
     <script>
@@ -375,7 +409,6 @@
                 subtemas: ["Información medios de recarga", "Recarga en App", "Recarga Portal Mi Dalefon", "Recarga STP", "Recarga Portal Cautivo", "Recarga en dalefon.mx", "Aclaraciones recarga App", "Aclaraciones recarga Portal Mi Dalefon", "Aclaraciones recarga STP", "Aclaraciones recarga Portal Cautivo", "Aclaraciones recarga dalefon.mx", "Aclaraciones recarga Establecimiento", "Aclaraciones recarga Chatbot", "Problemas con recarga", "Cargos duplicados"],
                 acciones: ["Validé y solicité recarga a coordinación", "Depositó monto incorrecto y cuenta con saldo a favor", "Depositó monto incorrecto y pagó el resto", "Ofrecí información referente a oferta comercial", "Se genera reporte con TI Dalefon", "Se le brinda su clabe STP", "Se le informa sobre error general y tiempo de espera", "Otro"]
             },
-			
             "Recarga SOS": {
                 subtemas: ["Información medios de recarga", "Recarga en App", "Trasferi a mi STP", "Recarga STP", "Mi linea esta bloqueada", " No a pagado", "Informes"],
                 acciones: ["Validé y solicité recarga a coordinación", "Se le info que tiene que pagar por la app", "Se genera reporte con TI Dalefon.", "Se le brinda la información/proceso correspondiente.", "Realicé el reporte a coordinación para su gestión.", "Otro"]
@@ -432,7 +465,6 @@
         // ==========================================
         // 3. VARIABLES DEL DOM
         // ==========================================
-        // Elementos de Sesión (Login)
         const loginScreen = document.getElementById('loginScreen');
         const mainFormScreen = document.getElementById('mainFormScreen');
         const btnContinuar = document.getElementById('btnContinuar');
@@ -440,17 +472,25 @@
         const agenteHidden = document.getElementById('agente');
         const nombreAgenteHeader = document.getElementById('nombreAgenteHeader');
         const btnCambiarAgente = document.getElementById('btnCambiarAgente');
-        const widgetIntegracion = document.getElementById('widgetIntegracion'); // Actualizado a widget
+        const widgetIntegracion = document.getElementById('widgetIntegracion');
+
+        // Modal de confirmación
+        const confirmModal = document.getElementById('confirmModal');
+        const btnCancelarCambio = document.getElementById('btnCancelarCambio');
+        const btnConfirmarCambio = document.getElementById('btnConfirmarCambio');
 
         // Elementos del Formulario
         const selectOMV = document.getElementById('omv');
         const selectCategoria = document.getElementById('categoria_tema');
         const selectSubtema = document.getElementById('subtema');
         const selectAcciones = document.getElementById('acciones');
+        const selectEstatus = document.getElementById('estatus');
         const form = document.getElementById('asistenciaForm');
         const btnSubmit = document.getElementById('btnSubmit');
         const containerOtroAccion = document.getElementById('container_otro_accion');
         const inputOtroAccion = document.getElementById('acciones_otro');
+        const containerRemedy = document.getElementById('container_remedy');
+        const inputRemedy = document.getElementById('remedy');
 
         // ==========================================
         // 4. LÓGICA DE INICIO DE SESIÓN
@@ -462,7 +502,7 @@
             } else {
                 loginScreen.classList.remove('hidden');
                 mainFormScreen.classList.add('hidden');
-                widgetIntegracion.style.display = 'none'; // Ocultar si no hay sesión
+                widgetIntegracion.style.display = 'none';
             }
         }
 
@@ -472,7 +512,7 @@
             nombreAgenteHeader.textContent = nombre.split(' ')[0];
             loginScreen.classList.add('hidden');
             mainFormScreen.classList.remove('hidden');
-            widgetIntegracion.style.display = 'flex'; // Mostrar el widget en el formulario
+            widgetIntegracion.style.display = 'flex';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -485,27 +525,35 @@
             }
         });
 
+        // Mostrar modal personalizado al hacer clic en Cambiar Agente
         btnCambiarAgente.addEventListener('click', () => {
-            if(confirm("¿Seguro que deseas cambiar de agente?")) {
-                localStorage.removeItem('dalefon_agente_actual');
-                agenteHidden.value = '';
-                agenteLogin.value = '';
-                loginScreen.classList.remove('hidden');
-                mainFormScreen.classList.add('hidden');
-                widgetIntegracion.style.display = 'none'; // Ocultar al cerrar sesión
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        });
+
+        btnCancelarCambio.addEventListener('click', () => {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        });
+
+        btnConfirmarCambio.addEventListener('click', () => {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+            localStorage.removeItem('dalefon_agente_actual');
+            agenteHidden.value = '';
+            agenteLogin.value = '';
+            loginScreen.classList.remove('hidden');
+            mainFormScreen.classList.add('hidden');
+            widgetIntegracion.style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         // ==========================================
         // 5. LÓGICA DE FORMULARIO DINÁMICO
         // ==========================================
-        
-        // Evento cuando cambia el OMV
         selectOMV.addEventListener('change', function() {
             const omvSeleccionado = this.value;
             
-            // Limpiar todo lo dependiente
             selectCategoria.innerHTML = '<option value="">Selecciona una categoría...</option>';
             selectSubtema.innerHTML = '<option value="">Primero selecciona una categoría...</option>';
             selectAcciones.innerHTML = '<option value="">Primero selecciona una categoría...</option>';
@@ -523,12 +571,10 @@
             inputOtroAccion.value = '';
 
             if (omvSeleccionado) {
-                // Activar Categoría
                 selectCategoria.disabled = false;
                 selectCategoria.classList.remove('bg-slate-100');
                 selectCategoria.classList.add('bg-white');
 
-                // Elegir el mapa de datos correcto según el OMV
                 const currentMap = (omvSeleccionado === 'Bait') ? dataMapBait : dataMapGeneral;
                 
                 Object.keys(currentMap).forEach(categoria => {
@@ -538,7 +584,6 @@
                     selectCategoria.appendChild(option);
                 });
             } else {
-                // Si regresa a opción vacía, deshabilitar Categoría
                 selectCategoria.disabled = true;
                 selectCategoria.classList.add('bg-slate-100');
                 selectCategoria.classList.remove('bg-white');
@@ -546,18 +591,15 @@
             }
         });
 
-        // Evento cuando cambia la Categoría
         selectCategoria.addEventListener('change', function() {
             const categoriaSeleccionada = this.value;
             const omvSeleccionado = selectOMV.value;
             const currentMap = (omvSeleccionado === 'Bait') ? dataMapBait : dataMapGeneral;
             
-            // Limpiar subtemas y acciones
             selectSubtema.innerHTML = '<option value="">Selecciona un subtema...</option>';
             selectAcciones.innerHTML = '<option value="">Selecciona una acción...</option>';
             
             if (categoriaSeleccionada && currentMap[categoriaSeleccionada]) {
-                // Habilitar campos y cambiar estilo
                 selectSubtema.disabled = false;
                 selectSubtema.classList.remove('bg-slate-100');
                 selectSubtema.classList.add('bg-white');
@@ -566,12 +608,10 @@
                 selectAcciones.classList.remove('bg-slate-100');
                 selectAcciones.classList.add('bg-white');
 
-                // Ocultar campo Otro por si estaba visible
                 containerOtroAccion.classList.add('hidden');
                 inputOtroAccion.required = false;
                 inputOtroAccion.value = '';
 
-                // Llenar subtemas
                 currentMap[categoriaSeleccionada].subtemas.forEach(sub => {
                     let opt = document.createElement('option');
                     opt.value = sub;
@@ -579,7 +619,6 @@
                     selectSubtema.appendChild(opt);
                 });
 
-                // Llenar acciones
                 currentMap[categoriaSeleccionada].acciones.forEach(acc => {
                     let opt = document.createElement('option');
                     opt.value = acc;
@@ -587,7 +626,6 @@
                     selectAcciones.appendChild(opt);
                 });
             } else {
-                // Deshabilitar si se regresa a opción vacía
                 selectSubtema.disabled = true;
                 selectSubtema.classList.add('bg-slate-100');
                 selectSubtema.classList.remove('bg-white');
@@ -598,7 +636,6 @@
             }
         });
 
-        // Evento cuando cambia la Acción (para detectar "Otro")
         selectAcciones.addEventListener('change', function() {
             if (this.value === 'Otro') {
                 containerOtroAccion.classList.remove('hidden');
@@ -610,32 +647,54 @@
             }
         });
 
+        // Mostrar u ocultar el Cuadro 7 cuando se selecciona "Le generé Remedy"
+        selectEstatus.addEventListener('change', function() {
+            if (this.value === 'Le generé Remedy') {
+                containerRemedy.classList.remove('hidden');
+                inputRemedy.required = true;
+                inputRemedy.focus();
+            } else {
+                containerRemedy.classList.add('hidden');
+                inputRemedy.required = false;
+                inputRemedy.value = '';
+            }
+        });
+
+        // Formatear automáticamente a mayúsculas y sin espacios mientras escriben el Remedy
+        inputRemedy.addEventListener('input', function() {
+            this.value = this.value.toUpperCase().replace(/\s+/g, '');
+        });
+
         // ==========================================
         // 6. LÓGICA DE ENVÍO DE DATOS
         // ==========================================
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            // Advertencia si no se ha configurado el script
-            if(GOOGLE_SCRIPT_URL.includes('TU_ID_DE_SCRIPT')) {
+            if (GOOGLE_SCRIPT_URL.includes('TU_ID_DE_SCRIPT')) {
                 showToast("Por favor, configura tu GOOGLE_SCRIPT_URL en el código HTML primero.", "error");
                 return;
             }
 
-            // Cambiar estado del botón
+            // Validar formato del Remedy si aplica (REQ + 12 dígitos)
+            if (selectEstatus.value === 'Le generé Remedy') {
+                const remedyRegex = /^REQ\d{12}$/;
+                if (!remedyRegex.test(inputRemedy.value.trim())) {
+                    showToast("⚠️ Ingresa un Remedy válido (ej. REQ000001916663)", "error");
+                    inputRemedy.focus();
+                    return;
+                }
+            }
+
             const textOriginal = btnSubmit.innerHTML;
             btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Guardando...';
             btnSubmit.disabled = true;
             btnSubmit.classList.add('opacity-70');
 
-            // Recopilar los datos del formulario
             const formData = new FormData(form);
-            
-            // Añadir fecha y hora actual automáticamente
             const fechaActual = new Date().toLocaleString('es-MX');
             formData.append('fecha_hora', fechaActual);
 
-            // Si se seleccionó "Otro", actualizar el valor de "acciones" antes de enviar
             const accionSeleccionada = formData.get('acciones');
             if (accionSeleccionada === 'Otro') {
                 const textoOtro = formData.get('acciones_otro');
@@ -643,8 +702,7 @@
             }
 
             try {
-                // Enviar datos usando fetch.
-                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                await fetch(GOOGLE_SCRIPT_URL, {
                     method: 'POST',
                     mode: 'no-cors',
                     body: formData
@@ -653,13 +711,9 @@
                 showToast("✅ Asistencia registrada exitosamente", "success");
                 form.reset();
                 
-                // IMPORTANTE: Al hacer reset, el input oculto también se borra. Hay que volverlo a llenar.
                 agenteHidden.value = localStorage.getItem('dalefon_agente_actual');
-                
-                // Hacer scroll hacia arriba suavemente
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 
-                // Reiniciar selects dependientes
                 selectCategoria.disabled = true;
                 selectCategoria.innerHTML = '<option value="">Primero selecciona el OMV...</option>';
                 selectCategoria.classList.add('bg-slate-100');
@@ -673,23 +727,24 @@
                 selectAcciones.innerHTML = '<option value="">Primero selecciona una categoría...</option>';
                 selectAcciones.classList.add('bg-slate-100');
 
-                // Reiniciar campo Otro
                 containerOtroAccion.classList.add('hidden');
                 inputOtroAccion.required = false;
                 inputOtroAccion.value = '';
+
+                containerRemedy.classList.add('hidden');
+                inputRemedy.required = false;
+                inputRemedy.value = '';
 
             } catch (error) {
                 console.error('Error:', error);
                 showToast("❌ Error al guardar. Revisa tu conexión.", "error");
             } finally {
-                // Restaurar botón
                 btnSubmit.innerHTML = textOriginal;
                 btnSubmit.disabled = false;
                 btnSubmit.classList.remove('opacity-70');
             }
         });
 
-        // Función auxiliar para mostrar notificaciones flotantes (Toasts)
         function showToast(message, type = 'success') {
             const toast = document.getElementById("toast");
             toast.textContent = message;
@@ -719,7 +774,6 @@
             }
         }
 
-        // Verificar si el usuario ya tenía el modo oscuro al recargar la página
         if (localStorage.getItem('dalefon_modo_oscuro') === 'activado') {
             document.body.classList.add('dark-theme');
             document.getElementById('iconoTema').classList.remove('fa-moon');
@@ -730,16 +784,13 @@
         // LÓGICA DE LA NUEVA INTEGRACIÓN
         // ==========================================
         function ejecutarIntegracion() {
-            // Abre el enlace del dashboard en una nueva pestaña
             window.open('https://dalefonformulario.github.io/Paneldedesviacion1/', '_blank');
         }
 
         // ==========================================
         // 7. INICIALIZACIÓN
         // ==========================================
-        // Al cargar la página, verificar si ya hay sesión iniciada
         checkAgenteSession();
-
     </script>
 </body>
 </html>
